@@ -1,35 +1,46 @@
 {{- if (and (hasKey . "name") (hasKey . "email")) -}}
 [user]
-	name = {{ .name | quote }}
-	email = {{ .email | quote }}
+name = {{ .name | quote }}
+email = {{ .email | quote }}
 
 {{ end -}}
 [core]
-	editor = hx
-	autocrlf = input
-	pager = delta
+editor = hx
+autocrlf = input
 
-[interactive]
-	diffFilter = delta --color-only
+[difftool "difftastic"]
+# See `man git-difftool` for a description of MERGED, LOCAL and REMOTE.
+cmd = difft "$MERGED" "$LOCAL" "abcdef1" "100644" "$REMOTE" "abcdef2" "100644"
 
-[delta]
-	navigate = true  # Use n and N to move between diff sections
+[difftool]
+# Run the difftool immediately, don't ask 'are you sure' each time.
+prompt = false
+
+[pager]
+# Use a pager if the difftool output is larger than one screenful,
+# consistent with the behaviour of `git diff`.
+difftool = true
+
+[diff]
+# Set difftastic as the default difftool, so we don't need to specify
+# `-t difftastic` every time.
+tool = difftastic
 
 [merge]
-	conflictStyle = diff3
+conflictStyle = diff3
 
 [merge "mergiraf"]
-    name = mergiraf
-    driver = mergiraf merge --git %O %A %B -s %S -x %X -y %Y -p %P -l %L
+name = mergiraf
+driver = mergiraf merge --git %O %A %B -s %S -x %X -y %Y -p %P -l %L
 
 [pull]
-	rebase = false
+ff = only
 
 [init]
-	defaultBranch = main
+defaultBranch = main
 
 [filter "lfs"]
-	clean = git-lfs clean -- %f
-	smudge = git-lfs smudge -- %f
-	process = git-lfs filter-process
-	required = true
+clean = git-lfs clean -- %f
+smudge = git-lfs smudge -- %f
+process = git-lfs filter-process
+required = true

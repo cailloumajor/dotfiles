@@ -3,7 +3,7 @@
 [tools]
 bat = "latest"
 cargo-binstall = "latest"
-delta = "latest"
+difftastic = "latest"
 fd = "latest"
 "forgejo:mergiraf/mergiraf" = "latest"
 gh = "latest"
