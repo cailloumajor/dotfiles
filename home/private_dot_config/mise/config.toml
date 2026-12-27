@@ -4,6 +4,7 @@
 bat = "latest"
 cargo-binstall = "latest"
 difftastic = "latest"
+dust = "latest"
 fd = "latest"
 "forgejo:mergiraf/mergiraf" = "latest"
 gh = "latest"

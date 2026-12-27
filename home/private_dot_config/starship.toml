@@ -60,7 +60,7 @@ symbol = " "
 symbol = " "
 
 [git_commit]
-tag_symbol = '  '
+tag_symbol = "  "
 
 [golang]
 symbol = " "
@@ -205,6 +205,14 @@ symbol = " "
 
 [zig]
 symbol = " "
+
+[custom.rust_target]
+description = "Rust target directory size"
+command = "dust -d 0 -b -c -P target | awk '{print $1}'"
+when = "test -f Cargo.toml && test -d target"
+symbol = "󰋊 "
+format = "[$symbol$output]($style) "
+style = "bold yellow"
 
 [custom.screen]
 description = "Displays whether we are in a screen session"
